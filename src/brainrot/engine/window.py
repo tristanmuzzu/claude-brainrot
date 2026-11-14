@@ -243,7 +243,9 @@ class _BaseWindow:
 
     def set_opacity(self, alpha: float) -> None:
         alpha = max(0.0, min(1.0, alpha))
-        if abs(alpha - self._opacity) < 0.004:
+        # Fade endpoints must be exact. A cached near-zero opacity still
+        # paints a faint rectangle if the compositor remaps an idle window.
+        if alpha == self._opacity or (0.0 < alpha < 1.0 and abs(alpha - self._opacity) < 0.004):
             return
         self._opacity = alpha
         rl.SetWindowOpacity(alpha)

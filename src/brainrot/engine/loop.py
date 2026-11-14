@@ -418,6 +418,9 @@ class Overlay:
 
     def _go_idle(self) -> None:
         """Drop to zero cost: hide the window and discard the world."""
+        # The final fade step skips drawing. Clear the preceding frame's
+        # nonzero opacity before hiding, including when already logically idle.
+        self.window.set_opacity(0.0)
         if self._window_shown:
             # Never hold the keyboard or the foreground across an idle spell:
             # the overlay is about to vanish, and a vanished window that still

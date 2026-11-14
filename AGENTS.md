@@ -1,9 +1,11 @@
 # Brainrot renderer and overlay
 
-Read docs/ARCHITECTURE.md for subsystem changes, docs/PROBES.md for relevant
-measurement, docs/LANDMINES.md for symptoms, and docs/OUTSTANDING.md for the
-backlog. FINDINGS.md is the defect ledger. Historical CLAUDE.md carries detailed
-probe command examples; verify flags and versions before reusing them.
+Read docs/ARCHITECTURE.md for subsystem changes and docs/PROBES.md for relevant
+measurement. Search docs/LANDMINES.md for a relevant symptom or criterion. Consult
+docs/OUTSTANDING.md when planning or continuing backlog work; reproduce or inspect
+implementation before treating a dated checkbox as current defect truth.
+FINDINGS.md is the defect ledger. Historical CLAUDE.md carries detailed probe
+command examples; verify flags and versions before reusing them.
 
 Claude is the default integration; optional local Codex/ChatGPT hooks are explicit
 choices through --agent. Do not change the default or install an integration
